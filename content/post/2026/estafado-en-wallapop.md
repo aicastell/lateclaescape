@@ -54,7 +54,7 @@ Tras lanzar el comando:
 sudo smartctl -x -d sntjmicron /dev/sdX
 ```
 
-El resultado fue el siguiente:
+Entre los datos obtenidos destacan los siguientes:
 
 ```
 === START OF INFORMATION SECTION ===
@@ -62,58 +62,28 @@ Model Number:                       SSD 4TB
 Serial Number:                      001766
 Firmware Version:                   VC2S038D
 PCI Vendor/Subsystem ID:            0x10ec
-IEEE OUI Identifier:                0x00e04c
-Controller ID:                      1
 NVMe Version:                       1.4
-Number of Namespaces:               1
-Namespace 1 Size/Capacity:          4.000.787.030.016 [4,00 TB]
-Namespace 1 Formatted LBA Size:     512
-Namespace 1 IEEE EUI-64:            00e04c 17b7335359
-Local Time is:                      Tue Oct 27 08:06:50 2026 CET
-Firmware Updates (0x02):            1 Slot
-Optional Admin Commands (0x0017):   Security Format Frmw_DL Self_Test
-Optional NVM Commands (0x0054):     DS_Mngmt Sav/Sel_Feat Timestmp
-Log Page Attributes (0x02):         Cmd_Eff_Lg
-Maximum Data Transfer Size:         32 Pages
-Warning  Comp. Temp. Threshold:     100 Celsius
-Critical Comp. Temp. Threshold:     110 Celsius
+```
 
-Supported Power States
-St Op     Max   Active     Idle   RL RT WL WT  Ent_Lat  Ex_Lat
- 0 +     8.00W       -        -    0  0  0  0        0       0
- 1 +     4.00W       -        -    1  1  1  1        0       0
- 2 +     3.00W       -        -    2  2  2  2        0       0
- 3 -   0.0300W       -        -    3  3  3  3     5000   10000
- 4 -   0.0050W       -        -    4  4  4  4    54000   45000
+El identificador PCI reportado por el propio dispositivo es un [0x10ec](https://hwaddress.com/pci/10ec/), que pertenece al fabricante [Realtek Semiconductor Corp](https://www.realtek.com/). Ni rastro de Samsung.
 
-Supported LBA Sizes (NSID 0x1)
-Id Fmt  Data  Metadt  Rel_Perf
- 0 +     512       0         0
+En la salida SMART aparecen mas datos importantes:
 
-=== START OF SMART DATA SECTION ===
-SMART overall-health self-assessment test result: PASSED
-
-SMART/Health Information (NVMe Log 0x02)
+```
 Critical Warning:                   0x00
 Temperature:                        40 Celsius
 Available Spare:                    100%
-Available Spare Threshold:          32%
 Percentage Used:                    0%
 Data Units Read:                    20.817 [10,6 GB]
 Data Units Written:                 260.531 [133 GB]
-Host Read Commands:                 927.841
-Host Write Commands:                7.753.157
-Controller Busy Time:               0
 Power Cycles:                       14
 Power On Hours:                     4
 Unsafe Shutdowns:                   7
 Media and Data Integrity Errors:    0
 Error Information Log Entries:      0
-Warning  Comp. Temperature Time:    0
-Critical Comp. Temperature Time:    0
 ```
 
-El identificador PCI reportado por el propio dispositivo es un [0x10ec](https://devicehunt.com/view/type/pci/vendor/10EC), que pertenece al fabricante [Realtek Semiconductor Corp](https://www.realtek.com/). Ni rastro de Samsung.
+Los 10,6 GB leídos y 133 GB escritos no son coherentes con un SSD que se anunciaba como nuevo.
 
 Para completar la investigación, examiné físicamente la PCB. En la cara posterior encontré serigrafiada la referencia [RTS5765DL](https://devicehunt.com/view/type/pci/vendor/10EC/device/5765):
 
@@ -125,7 +95,7 @@ Con todas estas evidencias sobre la mesa, la conclusión parece bastante clara: 
 
 # Pruebas de rendimiento
 
-Decido comprobar el rendimiento que ofrece realmente el supuesto Samsung 990 PRO. Para ello recurro a fio (Flexible I/O Tester), una herramienta de software libre ampliamente utilizada en GNU/Linux para evaluar el rendimiento de dispositivos de almacenamiento mediante diferentes patrones de entrada y salida.
+Decido comprobar el rendimiento que ofrece realmente el supuesto Samsung 990 PRO. Para ello recurro a `fio` (Flexible I/O Tester), una herramienta de software libre ampliamente utilizada en GNU/Linux para evaluar el rendimiento de dispositivos de almacenamiento mediante diferentes patrones de entrada y salida.
 
 Para medir el ancho de banda de lectura del dispositivo, comienzo con una prueba de lectura secuencial, utilizando bloques de 1 MiB y una profundidad de cola de 16 operaciones.
 
