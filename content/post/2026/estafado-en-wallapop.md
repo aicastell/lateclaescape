@@ -200,7 +200,7 @@ Tampoco pienso quedarme únicamente con el mal sabor de boca. Si algo bueno pued
 
 Si has pasado por alguna experiencia similar, me encantaría conocerla. Te invito a unirte al [Canal de Telegram](https://t.me/lateclaescape), donde ya somos unos cuantos miembros que compartimos experiencias, resolvemos dudas y donde todos podemos aprender de los demás. ¡Y es totalmente gratis!
 
-Este artículo tendrá una segunda parte. Próximamente compraré un Samsung 990 PRO a un proveedor de plena confianza para ampliar el almacenamiento de mi ThinkPad. Aprovecharé para repetir las pruebas de identificación y rendimiento, comparar ambos dispositivos y mostrar cómo identificar un SSD NVMe auténtico desde GNU/Linux. Resultará especialmente revelador poder comprobar de primera mano las prestaciones ofrecidas por el Samsung 990 PRO original.
+Este artículo tendrá una [segunda parte](/post/2026/nvme-samsung-990-pro). Próximamente compraré un Samsung 990 PRO a un proveedor de plena confianza para ampliar el almacenamiento de mi ThinkPad. Aprovecharé para repetir las pruebas de identificación y rendimiento, comparar ambos dispositivos y mostrar cómo identificar un SSD NVMe auténtico desde GNU/Linux. Resultará especialmente revelador poder comprobar de primera mano las prestaciones ofrecidas por el Samsung 990 PRO original.
 
 ¡Nos vemos en el próximo artículo!
 
